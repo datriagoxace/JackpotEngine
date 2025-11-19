@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Default to Dark/Cyberpunk Theme */
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 217.2 91.2% 59.8%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 190 90% 50%; /* Cyan */
+    --accent-foreground: 222.2 47.4% 11.2%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+
+    --radius: 0.75rem;
+    
+    /* Custom Lottery Colors */
+    --lottery-selected: 310 100% 50%; /* Neon Pink */
+    --lottery-hover: 280 70% 40%;
+    --lottery-number: 217.2 32.6% 17.5%;
+    --lottery-gold: 45 100% 51%;
+    --lottery-silver: 240 5% 84%;
+    
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(222 84% 5%), hsl(260 50% 10%));
+    --gradient-card: linear-gradient(145deg, hsla(217, 32%, 17%, 0.5), hsla(217, 32%, 12%, 0.8));
+    --gradient-primary: linear-gradient(135deg, hsl(190 100% 50%), hsl(260 100% 60%)); /* Cyan to Purple */
+    --gradient-glow: radial-gradient(circle at center, hsla(190, 100%, 50%, 0.15), transparent 70%);
+    
+    /* Shadows */
+    --shadow-neon: 0 0 10px hsla(190, 100%, 50%, 0.5), 0 0 20px hsla(310, 100%, 50%, 0.3);
+    --shadow-card: 0 8px 32px hsla(0, 0%, 0%, 0.3);
+    
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dark {
+    /* Inherit root as it is already dark */
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    background-image: 
+      radial-gradient(circle at 15% 50%, hsla(260, 40%, 20%, 0.2), transparent 25%),
+      radial-gradient(circle at 85% 30%, hsla(190, 40%, 20%, 0.2), transparent 25%);
+  }
+}
+
+@layer utilities {
+  .text-glow {
+    text-shadow: 0 0 10px currentColor;
+  }
+  
+  .box-glow {
+    box-shadow: 0 0 15px hsla(var(--primary), 0.3);
+  }
+
+  .glass-panel {
+    @apply bg-black/40 backdrop-blur-md border border-white/10 shadow-xl;
+  }
+
+  .neon-border {
+    box-shadow: 0 0 5px theme('colors.cyan.500'), inset 0 0 5px theme('colors.cyan.500'); 
+  }
+}
